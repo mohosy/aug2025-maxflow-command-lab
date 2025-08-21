@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxflow Command Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Maxflow Command Lab</h1>
+        <p>Build capacity networks and inspect Edmonds-Karp augmenting paths in real time.</p>
+      </div>
+      <div class="actions">
+        <button id="sampleBtn">Load Sample</button>
+        <button id="runBtn">Run Max Flow</button>
+        <button id="stepBtn">Step Path</button>
+        <button id="resetBtn" class="danger">Reset</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="canvas-card">
+        <canvas id="flowCanvas" width="1080" height="620"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Instructions</h2>
+        <ul>
+          <li>Click empty space to add a node.</li>
+          <li>Click two nodes to create a directed edge.</li>
+          <li><strong>Shift+click</strong> node to set source.</li>
+          <li><strong>Alt+click</strong> node to set sink.</li>
+        </ul>
+
+        <h2>Metrics</h2>
+        <div class="stats">
+          <article><span>Nodes</span><strong id="nodeStat">0</strong></article>
+          <article><span>Edges</span><strong id="edgeStat">0</strong></article>
+          <article><span>Max Flow</span><strong id="flowStat">0</strong></article>
+          <article><span>Augmentations</span><strong id="augStat">0</strong></article>
+        </div>
+
+        <h2>Augmenting Paths</h2>
+        <ul id="pathList" class="path-list"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
